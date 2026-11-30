@@ -163,7 +163,7 @@ final class AppState: ObservableObject {
     /// The iD14 MKII: every feature. (The original iD14 has a reduced, capture-verified set.)
     var hasFullFeatures: Bool { devicePID.map { aud_model_fully_supported($0) != 0 } ?? true }
     var isOriginalID14: Bool { devicePID == 0x0002 }
-    /// Original iD14 support (beta, opt-in): only commands seen in a capture of Audient's own app.
+    /// Original iD14 support: on unless switched off; only commands seen in a capture of Audient's own app.
     @Published var mk1SupportEnabled: Bool {
         didSet {
             defaults.set(mk1SupportEnabled, forKey: K.mk1)
@@ -349,7 +349,7 @@ final class AppState: ObservableObject {
         showLevelInMenuBar = defaults.bool(forKey: K.showLevel)
         menuBarMeter = defaults.bool(forKey: K.barMeter)
         levelsInPercent = defaults.bool(forKey: K.percent)
-        mk1SupportEnabled = defaults.bool(forKey: K.mk1)
+        mk1SupportEnabled = defaults.object(forKey: K.mk1) as? Bool ?? true   // supported: on by default
         spectrumEnabled = defaults.object(forKey: K.spectrum) as? Bool ?? true
         visualiserMode = VisualiserMode(rawValue: defaults.string(forKey: K.visMode) ?? "") ?? .spectrum
         idLedFollows = defaults.object(forKey: K.idFollows) as? Bool ?? true

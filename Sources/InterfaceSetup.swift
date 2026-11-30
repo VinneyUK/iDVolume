@@ -698,7 +698,7 @@ struct SetupTab: View {
     }
 }
 
-// MARK: - Original iD14 (beta)
+// MARK: - Original iD14
 
 struct MK1SupportCard: View {
     @EnvironmentObject var state: AppState
@@ -709,12 +709,12 @@ struct MK1SupportCard: View {
                 Image(systemName: state.mk1SupportEnabled ? "checkmark.seal.fill" : "flask.fill")
                     .font(.system(size: 20)).foregroundStyle(state.mk1SupportEnabled ? Skin.green : .orange)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Original iD14 support (beta)").font(.system(size: 14, weight: .semibold))
+                    Text("Original iD14").font(.system(size: 14, weight: .semibold))
                     Text("Built from a recording of Audient's own iD app controlling an original iD14, kindly shared by an owner. iDVolume sends only the exact commands Audient's app was recorded sending, to the same place it sends them. Nothing else is ever sent.")
                         .font(.system(size: 12)).fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Toggle("Enable original iD14 support", isOn: $state.mk1SupportEnabled).toggleStyle(.switch)
+            Toggle("Control the original iD14", isOn: $state.mk1SupportEnabled).toggleStyle(.switch)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Works: speaker and headphone level, Mute, Dim, Mono, Polarity, Talkback, level meters, volume keys, visualiser.")
                 Text("Not available on this model yet: Alt speakers, headphone mute, iD button setting.")
@@ -742,7 +742,7 @@ struct WelcomeView: View {
                     Image(systemName: "flask.fill").font(.system(size: 22)).foregroundStyle(.orange)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Original iD14 detected").font(.system(size: 16, weight: .semibold))
-                        Text("Support for this model is in beta").font(.system(size: 12)).foregroundStyle(Skin.silkDim)
+                        Text("Control for this model is switched off").font(.system(size: 12)).foregroundStyle(Skin.silkDim)
                     }
                 }
                 Text("It's built from recordings of Audient's own iD app controlling an original iD14, and iDVolume only sends the exact commands that app was seen sending. Speaker and headphone level, Mute, Dim, Mono, Polarity and Talkback work; Alt, headphone mute and the iD button setting aren't available yet.")
@@ -762,7 +762,7 @@ struct WelcomeView: View {
                     Image(systemName: "exclamationmark.shield.fill").font(.system(size: 22)).foregroundStyle(.orange)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(state.deviceName ?? "This interface") isn't supported yet").font(.system(size: 16, weight: .semibold))
-                        Text("iDVolume works with the iD14 MKII, and the original iD14 in beta").font(.system(size: 12)).foregroundStyle(Skin.silkDim)
+                        Text("iDVolume works with the iD14 MKII and the original iD14").font(.system(size: 12)).foregroundStyle(Skin.silkDim)
                     }
                 }
                 Text("To keep your interface safe, iDVolume won't send it any commands, so its controls are switched off. Sending its Interface Report (read from its USB descriptors; nothing is sent to it) helps work out support for it in future.")

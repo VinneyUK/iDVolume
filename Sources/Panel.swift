@@ -45,13 +45,13 @@ struct PanelView: View {
     private var unsupportedNotice: some View {
         VStack(spacing: 10) {
             if state.isOriginalID14 {
-                // Original iD14: support exists (beta); one click to switch it on.
+                // Original iD14 with control switched off: one click to switch it back on.
                 Image(systemName: "flask.fill").font(.system(size: 26)).foregroundStyle(.orange)
-                Text("Original iD14 detected")
+                Text("Original iD14 control is off")
                     .font(.system(size: 14, weight: .semibold)).multilineTextAlignment(.center)
-                Text("Support for this model is in beta. It's built from recordings of Audient's own iD app, and only sends the commands that app was seen sending.")
+                Text("Turn it on to control your original iD14 from iDVolume. Only the commands Audient's own iD app sends are used.")
                     .font(.system(size: 12)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-                Button("Turn On Original iD14 Support") { state.mk1SupportEnabled = true }
+                Button("Turn On") { state.mk1SupportEnabled = true }
                     .keyboardShortcut(.defaultAction)
                 Button("What works on the original iD14…") {
                     state.settingsTab = .setup
@@ -62,7 +62,7 @@ struct PanelView: View {
                 Image(systemName: "exclamationmark.shield").font(.system(size: 26)).foregroundStyle(.orange)
                 Text("\(state.deviceName ?? "This interface") isn't supported yet")
                     .font(.system(size: 14, weight: .semibold)).multilineTextAlignment(.center)
-                Text("iDVolume works with the iD14 MKII, and the original iD14 in beta. To keep your interface safe, it sends this one no commands at all.")
+                Text("iDVolume works with the iD14 MKII and the original iD14. To keep your interface safe, it sends this one no commands at all.")
                     .font(.system(size: 12)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: 6) {

@@ -2,6 +2,10 @@
 
 All notable changes to iDVolume. Versions are listed newest first.
 
+## 1.9.3
+
+- **The original iD14 is now fully supported — no longer beta.** Control is on automatically when an original iD14 is connected; nothing to switch on. (If you switched it off yourself, it stays off; turn it back on in Settings → Setup.) Speaker and headphone level, knob sync, Mute, Dim, Mono, Polarity, Talkback and level meters all work, confirmed by an owner. The same safety rules as before apply: only the commands Audient's own iD app sends, and only to the audio control interface.
+
 ## 1.9.2
 
 - **Level meters on the original iD14.** The menu bar meter and the panel meters (ring, Rack unit, Meter bridge) now work on the original iD14, using the same output-meter read Audient's own app makes (seen over 17,000 times in the captures, without a single failure).
